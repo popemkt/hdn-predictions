@@ -1,0 +1,32 @@
+### Health check
+GET http://localhost:4111/health
+
+### List all applications
+GET http://localhost:4111/applications
+
+### List pending applications
+GET http://localhost:4111/applications?status=pending
+
+### Predict with sample application (HDN-2024-003 - high LTV, low credit)
+POST http://localhost:4111/predict
+Content-Type: application/json
+
+{
+  "applicationId": "sample"
+}
+
+### Predict for specific application
+POST http://localhost:4111/predict
+Content-Type: application/json
+
+{
+  "applicationId": "HDN-2024-001"
+}
+
+### Predict for self-employed applicant (high debt)
+POST http://localhost:4111/predict
+Content-Type: application/json
+
+{
+  "applicationId": "HDN-2024-002"
+}
